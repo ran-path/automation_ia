@@ -1,0 +1,1473 @@
+{
+    "id": "ACT-003",
+    "name": "Develop Engagement Risk Assessment",
+    "category": "Engagement-Level",
+    "domain": "V",
+    "principle": "13 (High)",
+    "standards": "13.2 (High)",
+    "requirement_type": "Requirement",
+    "description": "Develop an understanding of the activity under review and assess relevant risks, including probability of significant errors, fraud, and control deficiencies, and their potential impact. Document the engagement risk assessment (Standard 13.2).",
+    "subtasks": [
+    {
+        "subtask_id": "ACT-003-S1",
+        "subtask_name": "Research and Profile the Activity Under Review",
+        "delegated_to": "AI",
+        "ai_action": "Synthesise available information about the activity under review: prior audit reports, process documentation, org charts, regulatory requirements, industry benchmarks, and any prior findings. Produce a structured profile covering: process description, key risks by category (operational, compliance, financial, fraud, IT), applicable regulations, recent changes, and known control environment.",
+        "human_action": "Review profile for completeness. Identify gaps requiring management interviews or additional documentation requests.",
+        "risk_flags": [
+        "AI profile based on available documents only — may miss undocumented operational realities",
+        "Prior audit reports may be stale"
+        ],
+        "output_artifact": "Activity Profile Document",
+        "ai_inputs": [
+        {
+            "source": "Human upload",
+            "description": "Prior audit reports for the activity under review",
+            "format": "PDF/DOCX",
+            "input_id": "ACT-003-S1-IN01"
+        },
+        {
+            "source": "Human upload",
+            "description": "Process documentation, procedures, and org charts",
+            "format": "PDF/DOCX/Visio",
+            "input_id": "ACT-003-S1-IN02"
+        },
+        {
+            "source": "Human upload",
+            "description": "Applicable regulatory and compliance requirements",
+            "format": "PDF/text",
+            "input_id": "ACT-003-S1-IN03"
+        },
+        {
+            "source": "ACT-001-S1 output",
+            "description": "Engagement Mandate Brief",
+            "format": "Structured summary",
+            "input_id": "ACT-003-S1-IN04"
+        },
+        {
+            "source": "ACT-002-S2 output",
+            "description": "Planning Meeting Agenda (post-meeting notes if available)",
+            "format": "Document",
+            "input_id": "ACT-003-S1-IN05"
+        },
+        {
+            "source": "Human input",
+            "description": "Industry and sector context for benchmarking (industry name, peer references if available)",
+            "format": "Free text",
+            "input_id": "ACT-003-S1-IN06"
+        },
+        {
+            "source": "Human upload",
+            "description": "Prior findings from non-audit sources (regulatory inspections, external audit, management self-assessments)",
+            "format": "PDF/DOCX/text",
+            "conditional": "if available",
+            "input_id": "ACT-003-S1-IN07"
+        }
+        ],
+        "ai_output": {
+        "artifact_name": "Activity Profile Document",
+        "description": "Structured profile covering: process description, risk categories (operational, compliance, financial, fraud, IT), applicable regulations, recent changes, and known control environment",
+        "format": "Structured markdown document with categorised sections",
+        "pipes_to": [
+            "ACT-003-S2",
+            "ACT-003-S3",
+            "ACT-004-S1",
+            "ACT-004-S2",
+            "ACT-005-S1"
+        ]
+        },
+        "atomic_tasks": [
+        {
+            "id": "ACT-003-S1-T01",
+            "task": "Ingest and parse all prior audit reports for the activity under review",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S1-IN01",
+                "input_ref": "ACT-003-S1.ai_inputs[0]",
+                "source": "Human upload",
+                "description": "Prior audit reports for the activity under review",
+                "format": "PDF/DOCX",
+                "required_for": "Ingest and parse all prior audit reports for the activity under review",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T02",
+            "task": "Ingest and parse process documentation and procedures",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S1-IN02",
+                "input_ref": "ACT-003-S1.ai_inputs[1]",
+                "source": "Human upload",
+                "description": "Process documentation, procedures, and org charts",
+                "format": "PDF/DOCX/Visio",
+                "required_for": "Ingest and parse process documentation and procedures",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T03",
+            "task": "Ingest and parse org charts for the activity under review",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S1-IN01",
+                "input_ref": "ACT-003-S1.ai_inputs[0]",
+                "source": "Human upload",
+                "description": "Prior audit reports for the activity under review",
+                "format": "PDF/DOCX",
+                "required_for": "Ingest and parse org charts for the activity under review",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T04",
+            "task": "Ingest and parse applicable regulatory and compliance requirement documents",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S1-IN03",
+                "input_ref": "ACT-003-S1.ai_inputs[2]",
+                "source": "Human upload",
+                "description": "Applicable regulatory and compliance requirements",
+                "format": "PDF/text",
+                "required_for": "Ingest and parse applicable regulatory and compliance requirement documents",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T05",
+            "task": "Ingest prior findings from non-audit sources (regulatory inspections, external audit, management self-assessments) if provided",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S1-IN07",
+                "input_ref": "ACT-003-S1.ai_inputs[6]",
+                "source": "Human upload",
+                "description": "Prior findings from non-audit sources (regulatory inspections, external audit, management self-assessments)",
+                "format": "PDF/DOCX/text",
+                "conditional": "if available",
+                "required_for": "Ingest prior findings from non-audit sources (regulatory inspections, external audit, management self-assessments) if provided",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T06",
+            "task": "Extract process description: inputs, outputs, key steps, systems used, and volume/value indicators",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S1-T01",
+                "ACT-003-S1-T02",
+                "ACT-003-S1-T03",
+                "ACT-003-S1-T04",
+                "ACT-003-S1-T05"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Extract process description: inputs, outputs, key steps, systems used, and volume/value indicators",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T07",
+            "task": "Extract organisational structure: key roles, reporting lines, segregation of duties indicators",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "organisational structure: key roles, reporting lines, segregation of duties indicators",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "Extract organisational structure: key roles, reporting lines, segregation of duties indicators",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T08",
+            "task": "Extract and summarise all prior audit findings by category — note repeat findings explicitly",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S1-T05",
+                "ACT-003-S1-T06",
+                "ACT-003-S1-T07"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Extract and summarise all prior audit findings by category — note repeat findings explicitly",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T09",
+            "task": "Extract applicable regulatory requirements and map each to the process steps they govern",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S1-IN03",
+                "input_ref": "ACT-003-S1.ai_inputs[2]",
+                "source": "Human upload",
+                "description": "Applicable regulatory and compliance requirements",
+                "format": "PDF/text",
+                "required_for": "Extract applicable regulatory requirements and map each to the process steps they govern",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T10",
+            "task": "Identify and document recent changes to the process, systems, regulations, or organisational structure within the review period",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S1-T07",
+                "ACT-003-S1-T08",
+                "ACT-003-S1-T09"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Identify and document recent changes to the process, systems, regulations, or organisational structure within the review period",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T11",
+            "task": "Research industry benchmarks for the process type and document relevant benchmark references and metrics",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "Industry benchmarks",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "Research industry benchmarks for the process type and document relevant benchmark references and metrics",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T12",
+            "task": "Identify key controls described in process documentation and classify by control type (preventive, detective, corrective) and control category (manual, automated, IT-dependent)",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S1-T09",
+                "ACT-003-S1-T10",
+                "ACT-003-S1-T11"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Identify key controls described in process documentation and classify by control type (preventive, detective, corrective) and control category (manual, automated, IT-dependent)",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T13",
+            "task": "Categorise risks by type: operational, compliance, financial, fraud, IT — for each category list identified risk indicators from all source documents",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "required source material for atomic task",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "Categorise risks by type: operational, compliance, financial, fraud, IT — for each category list identified risk indicators from all source documents",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T14",
+            "task": "Identify control gaps: process steps with no documented control",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S1-T11",
+                "ACT-003-S1-T12",
+                "ACT-003-S1-T13"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Identify control gaps: process steps with no documented control",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T15",
+            "task": "Assess control environment maturity based on documented evidence: policy coverage, procedure formalisation, oversight mechanisms",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "required source material for atomic task",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "Assess control environment maturity based on documented evidence: policy coverage, procedure formalisation, oversight mechanisms",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T16",
+            "task": "Consolidate all extracted information into structured activity profile document with sections: process description, org structure, risk categories, regulations, recent changes, control environment, prior findings",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_artifact_but_missing_from_parent_ai_inputs",
+                "artifact_name": "Activity Profile Document",
+                "producer_subtask_id": "ACT-003-S1",
+                "artifact_ref": "ACT-003-S1.ai_output",
+                "required_for": "Consolidate all extracted information into structured activity profile document with sections: process description, org structure, risk categories, regulations, recent changes, control environment, prior findings",
+                "input_inventory_gap": true,
+                "runtime_action": "allow_execution_with_parent_input_inventory_gap"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S1-T17",
+            "task": "Identify and flag information gaps where source documents are absent or silent — note what additional documentation should be requested",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S1-T01",
+                "ACT-003-S1-T02",
+                "ACT-003-S1-T03",
+                "ACT-003-S1-T04",
+                "ACT-003-S1-T05",
+                "ACT-003-S1-T06",
+                "ACT-003-S1-T07",
+                "ACT-003-S1-T08",
+                "ACT-003-S1-T09",
+                "ACT-003-S1-T10",
+                "ACT-003-S1-T11",
+                "ACT-003-S1-T12",
+                "ACT-003-S1-T13",
+                "ACT-003-S1-T14",
+                "ACT-003-S1-T15",
+                "ACT-003-S1-T16"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Identify and flag information gaps where source documents are absent or silent — note what additional documentation should be requested",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        }
+        ],
+        "workflow_control": {
+        "initial_state": "input_required",
+        "ai_output_state": "ai_draft",
+        "review_state": "human_review_required",
+        "target_state": "approved",
+        "allowed_state_transitions_ref": "product_control_layer.default_subtask_workflow_control.allowed_state_transitions"
+        },
+        "human_review": {
+        "review_type": [
+            "factual_accuracy_review",
+            "quality_and_completeness_review"
+        ],
+        "approval_required": true,
+        "approval_role": "engagement_lead"
+        },
+        "ai_output_acceptance_criteria": [
+        "all_required_schema_fields_are_populated_or_marked_not_available",
+        "source_references_are_attached_to_material_factual_claims",
+        "assumptions_are_separated_from_evidence",
+        "judgement_dependent_fields_are_flagged_for_human_review",
+        "limitations_are_disclosed",
+        "upstream_artifact_ids_are_recorded",
+        "output_uses_configured_methodology_where_required",
+        "output_artifact_matches_declared_schema",
+        "material_claims_have_traceable_source_references",
+        "unsupported_claims_are_removed_or_flagged",
+        "assumptions_are_explicitly_labelled",
+        "data_classification_is_recorded",
+        "ai_interaction_log_entry_is_created",
+        "judgement_dependent_outputs_are_marked_human_decision_required",
+        "review_type_matches_ai_output_risk_tier",
+        "methodology_configuration_dependencies_are_satisfied",
+        "limitations_are_carried_forward_to_downstream_artifacts",
+        "prompt_controls_applied",
+        "delegation_control_respected",
+        "subtask_specific_instruction_satisfied",
+        "prompt_qa_checks_passed",
+        "ai_output_not_used_as_final_decision"
+        ],
+        "delegation_control": {
+        "handoff_type": "bounded_ai_assistance",
+        "llm_failure_likelihood": "high",
+        "human_decision_required": true,
+        "ai_must_not_finalise": true,
+        "allowed_ai_actions": [
+            "extract",
+            "structure",
+            "compare",
+            "draft",
+            "flag",
+            "summarise",
+            "prepare_decision_support"
+        ],
+        "prohibited_ai_actions": [
+            "approve",
+            "sign_off",
+            "finalise_rating",
+            "finalise_conclusion",
+            "accept_management_response",
+            "determine_scope_limitation",
+            "close_finding",
+            "make_management_decision"
+        ]
+        },
+        "prompt_controls": {
+        "prompt_mode": "bounded_ai_assistance",
+        "role_boundary": "AI assists the auditor by extracting, structuring, comparing, drafting, summarising, and flagging. AI must not make final audit judgements, approvals, conclusions, escalation decisions, or closure decisions.",
+        "evidence_boundary": "Use only provided artefacts and explicitly identified source material. If evidence is missing, state \"not evidenced\" or \"requires human input\". Do not infer missing facts.",
+        "methodology_boundary": "Apply only supplied internal audit methodology, rating scale, sampling method, report template, or criteria. If methodology is missing, do not score, rate, conclude, approve, or close.",
+        "source_traceability_required": true,
+        "assumption_handling": "Separate evidence-based statements, assumptions, limitations, and auditor judgement points into distinct fields.",
+        "human_decision_flags_required": true,
+        "prohibited_outputs": [
+            "final_audit_conclusion",
+            "final_risk_rating",
+            "final_finding_significance",
+            "final_recommendation_acceptance_decision",
+            "final_evidence_sufficiency_decision",
+            "final_scope_limitation_decision",
+            "final_report_approval",
+            "remediation_closure_decision",
+            "management_decision_or_implementation_ownership"
+        ],
+        "required_output_sections": [
+            "draft_output",
+            "source_references",
+            "assumptions",
+            "limitations",
+            "unsupported_or_uncertain_items",
+            "human_review_required",
+            "methodology_dependencies",
+            "downstream_impact_flags"
+        ],
+        "pre_submission_self_check": [
+            "all_material_factual_claims_cite_a_provided_source",
+            "unsupported_claims_are_removed_or_flagged",
+            "judgement_dependent_items_are_flagged_for_human_review",
+            "missing_inputs_are_marked_not_provided",
+            "methodology_dependent_steps_are_not_completed_unless_methodology_is_supplied",
+            "output_does_not_make_final_decisions_or_approvals"
+        ],
+        "subtask_specific_instruction": "Do not present the activity profile as complete if it is based only on uploaded documents. Flag areas requiring interviews, walkthroughs, observation, or additional documentation."
+        },
+        "prompt_template_requirements": {
+        "must_include": [
+            "task_boundary",
+            "input_inventory",
+            "source_citation_requirement",
+            "methodology_dependency_check",
+            "human_review_flags",
+            "unsupported_claim_check",
+            "output_schema_instruction",
+            "decision_boundary_statement"
+        ],
+        "must_not_include": [
+            "instruction_to_finalise_audit_judgement",
+            "instruction_to_approve",
+            "instruction_to_close_issue",
+            "instruction_to_infer_missing_evidence",
+            "instruction_to_ignore_methodology_gaps",
+            "instruction_to_treat_ai_output_as_final"
+        ]
+        },
+        "prompt_failure_modes": [
+        "unsupported_inference",
+        "overconfident_judgement",
+        "missing_source_reference",
+        "methodology_not_supplied",
+        "management_context_missing",
+        "evidence_sufficiency_overstatement",
+        "premature_conclusion",
+        "scope_limitation_misclassification",
+        "document_only_profile_overstated",
+        "undocumented_operational_reality_missed",
+        "benchmark_or_current_source_risk_unflagged"
+        ],
+        "prompt_qa_checks": [
+        "output_uses_only_supplied_inputs",
+        "all_material_claims_have_source_references",
+        "missing_inputs_are_marked_not_provided",
+        "judgement_items_are_flagged_for_human_review",
+        "methodology_dependent_outputs_are_not_completed_without_methodology",
+        "final_decisions_are_not_made_by_ai",
+        "limitations_are_explicit",
+        "output_matches_required_schema",
+        "document_only_limitation_disclosed",
+        "interview_walkthrough_observation_gaps_flagged",
+        "source_reference_required_for_profile_claims"
+        ]
+    },
+    {
+        "subtask_id": "ACT-003-S2",
+        "subtask_name": "Generate Draft Risk Register with Probability and Impact Scoring",
+        "delegated_to": "AI",
+        "ai_action": "Based on the activity profile and engagement type, generate a draft risk register. For each risk: assign category, describe condition and potential effect, score likelihood (Low/Medium/High) and impact (Low/Medium/High) with rationale, flag fraud indicators where applicable per GIAS 13.2, and link to relevant control areas. Present as a scored matrix.",
+        "human_action": "Apply professional judgment to validate/adjust risk scores. Add risks identified through management interviews. Approve final risk register.",
+        "risk_flags": [
+        "AI scores are hypothesis-driven, not observation-driven — require human validation",
+        "Fraud risk requires professional skepticism not replicable by AI alone"
+        ],
+        "output_artifact": "Draft Engagement Risk Register",
+        "ai_inputs": [
+        {
+            "source": "ACT-003-S1 output",
+            "description": "Activity Profile Document",
+            "format": "Structured document",
+            "input_id": "ACT-003-S2-IN01"
+        },
+        {
+            "source": "ACT-020-S1 output",
+            "description": "Service Type Decision Record",
+            "format": "Structured document",
+            "input_id": "ACT-003-S2-IN02"
+        },
+        {
+            "source": "Human input",
+            "description": "Organisational risk scoring methodology (likelihood/impact scales)",
+            "format": "Policy document or verbal instruction",
+            "input_id": "ACT-003-S2-IN03"
+        },
+        {
+            "source": "ACT-003-S3 output (iterative)",
+            "description": "Fraud Risk Inventory (scenarios and indicators to incorporate into risk register on second pass)",
+            "format": "Structured table",
+            "conditional": "iterative — apply on second pass after ACT-003-S3 is complete",
+            "input_id": "ACT-003-S2-IN04"
+        }
+        ],
+        "ai_output": {
+        "artifact_name": "Draft Engagement Risk Register",
+        "description": "Risk register with risk category, condition, potential effect, likelihood score, impact score, composite rating, rationale, and linked control areas for each risk",
+        "format": "Structured table (JSON array or spreadsheet-ready format)",
+        "pipes_to": [
+            "ACT-003-S3",
+            "ACT-004-S1",
+            "ACT-004-S2",
+            "ACT-006-S1",
+            "ACT-007-S1",
+            "ACT-007-S2",
+            "ACT-011-S1"
+        ]
+        },
+        "atomic_tasks": [
+        {
+            "id": "ACT-003-S2-T01",
+            "task": "Read risk indicators by category from Activity Profile Document",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S2-IN01",
+                "input_ref": "ACT-003-S2.ai_inputs[0]",
+                "source": "ACT-003-S1 output",
+                "description": "Activity Profile Document",
+                "format": "Structured document",
+                "required_for": "Read risk indicators by category from Activity Profile Document",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T02",
+            "task": "Read engagement type from Service Type Decision Record to determine if full risk assessment is required or modified",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S2-IN02",
+                "input_ref": "ACT-003-S2.ai_inputs[1]",
+                "source": "ACT-020-S1 output",
+                "description": "Service Type Decision Record",
+                "format": "Structured document",
+                "required_for": "Read engagement type from Service Type Decision Record to determine if full risk assessment is required or modified",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T03",
+            "task": "Read organisational risk scoring methodology (likelihood and impact scales) from human input",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S2-IN03",
+                "input_ref": "ACT-003-S2.ai_inputs[2]",
+                "source": "Human input",
+                "description": "Organisational risk scoring methodology (likelihood/impact scales)",
+                "format": "Policy document or verbal instruction",
+                "required_for": "Read organisational risk scoring methodology (likelihood and impact scales) from human input",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T04",
+            "task": "For each identified risk indicator, formulate a discrete risk statement: [Event] may occur due to [cause], resulting in [effect]",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "required source material for atomic task",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "For each identified risk indicator, formulate a discrete risk statement: [Event] may occur due to [cause], resulting in [effect]",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T05",
+            "task": "Assign risk category to each risk statement (operational / compliance / financial / fraud / IT)",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S2-T02",
+                "ACT-003-S2-T03",
+                "ACT-003-S2-T04"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Assign risk category to each risk statement (operational / compliance / financial / fraud / IT)",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T06",
+            "task": "Score likelihood for each risk using the defined scale with rationale citing evidence from Activity Profile",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "required source material for atomic task",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "Score likelihood for each risk using the defined scale with rationale citing evidence from Activity Profile",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T07",
+            "task": "Score impact for each risk using the defined scale with rationale citing affected objectives, financial exposure, or regulatory consequence",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "required source material for atomic task",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "Score impact for each risk using the defined scale with rationale citing affected objectives, financial exposure, or regulatory consequence",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T08",
+            "task": "Calculate composite risk rating from likelihood and impact scores using the defined methodology",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S2-IN03",
+                "input_ref": "ACT-003-S2.ai_inputs[2]",
+                "source": "Human input",
+                "description": "Organisational risk scoring methodology (likelihood/impact scales)",
+                "format": "Policy document or verbal instruction",
+                "required_for": "Calculate composite risk rating from likelihood and impact scores using the defined methodology",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T09",
+            "task": "Flag each risk as inherent (before controls) and note control environment mitigants identified in Activity Profile",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S2-T06",
+                "ACT-003-S2-T07",
+                "ACT-003-S2-T08"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Flag each risk as inherent (before controls) and note control environment mitigants identified in Activity Profile",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T10",
+            "task": "Estimate residual risk rating after applying documented controls for each risk",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S2-T07",
+                "ACT-003-S2-T08",
+                "ACT-003-S2-T09"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Estimate residual risk rating after applying documented controls for each risk",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T11",
+            "task": "Flag fraud indicators against applicable risks per GIAS 13.2 — note which risks exhibit fraud triangle characteristics",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S2-T08",
+                "ACT-003-S2-T09",
+                "ACT-003-S2-T10"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Flag fraud indicators against applicable risks per GIAS 13.2 — note which risks exhibit fraud triangle characteristics",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T12",
+            "task": "Link each risk to the relevant control area(s) from the Activity Profile",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S2-T09",
+                "ACT-003-S2-T10",
+                "ACT-003-S2-T11"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Link each risk to the relevant control area(s) from the Activity Profile",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T13",
+            "task": "Incorporate Fraud Risk Inventory inputs on second pass iteration: update fraud-related risk entries with specific scenarios and indicators from ACT-003-S3",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S2-IN04",
+                "input_ref": "ACT-003-S2.ai_inputs[3]",
+                "source": "ACT-003-S3 output (iterative)",
+                "description": "Fraud Risk Inventory (scenarios and indicators to incorporate into risk register on second pass)",
+                "format": "Structured table",
+                "conditional": "iterative — apply on second pass after ACT-003-S3 is complete",
+                "required_for": "Incorporate Fraud Risk Inventory inputs on second pass iteration: update fraud-related risk entries with specific scenarios and indicators from ACT-003-S3",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T14",
+            "task": "Sort risk register by composite residual risk rating (highest first)",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_artifact_but_missing_from_parent_ai_inputs",
+                "artifact_name": "Draft Engagement Risk Register",
+                "producer_subtask_id": "ACT-003-S2",
+                "artifact_ref": "ACT-003-S2.ai_output",
+                "required_for": "Sort risk register by composite residual risk rating (highest first)",
+                "input_inventory_gap": true,
+                "runtime_action": "allow_execution_with_parent_input_inventory_gap"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S2-T15",
+            "task": "Present completed risk register as a scored matrix with all fields populated",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_artifact_but_missing_from_parent_ai_inputs",
+                "artifact_name": "Draft Engagement Risk Register",
+                "producer_subtask_id": "ACT-003-S2",
+                "artifact_ref": "ACT-003-S2.ai_output",
+                "required_for": "Present completed risk register as a scored matrix with all fields populated",
+                "input_inventory_gap": true,
+                "runtime_action": "allow_execution_with_parent_input_inventory_gap"
+            }
+            ]
+        }
+        ],
+        "workflow_control": {
+        "initial_state": "input_required",
+        "ai_output_state": "ai_draft",
+        "review_state": "human_review_required",
+        "target_state": "approved",
+        "allowed_state_transitions_ref": "product_control_layer.default_subtask_workflow_control.allowed_state_transitions"
+        },
+        "human_review": {
+        "review_type": [
+            "quality_and_completeness_review",
+            "evidence_traceability_review",
+            "professional_judgement_review"
+        ],
+        "approval_required": true,
+        "approval_role": "engagement_lead"
+        },
+        "ai_output_acceptance_criteria": [
+        "all_required_schema_fields_are_populated_or_marked_not_available",
+        "source_references_are_attached_to_material_factual_claims",
+        "assumptions_are_separated_from_evidence",
+        "judgement_dependent_fields_are_flagged_for_human_review",
+        "limitations_are_disclosed",
+        "upstream_artifact_ids_are_recorded",
+        "output_uses_configured_methodology_where_required",
+        "output_artifact_matches_declared_schema",
+        "material_claims_have_traceable_source_references",
+        "unsupported_claims_are_removed_or_flagged",
+        "assumptions_are_explicitly_labelled",
+        "data_classification_is_recorded",
+        "ai_interaction_log_entry_is_created",
+        "judgement_dependent_outputs_are_marked_human_decision_required",
+        "review_type_matches_ai_output_risk_tier",
+        "methodology_configuration_dependencies_are_satisfied",
+        "limitations_are_carried_forward_to_downstream_artifacts",
+        "prompt_controls_applied",
+        "delegation_control_respected",
+        "subtask_specific_instruction_satisfied",
+        "prompt_qa_checks_passed",
+        "ai_output_not_used_as_final_decision"
+        ],
+        "delegation_control": {
+        "handoff_type": "bounded_ai_assistance",
+        "llm_failure_likelihood": "high",
+        "human_decision_required": true,
+        "ai_must_not_finalise": true,
+        "allowed_ai_actions": [
+            "extract",
+            "structure",
+            "compare",
+            "draft",
+            "flag",
+            "summarise",
+            "prepare_decision_support"
+        ],
+        "prohibited_ai_actions": [
+            "approve",
+            "sign_off",
+            "finalise_rating",
+            "finalise_conclusion",
+            "accept_management_response",
+            "determine_scope_limitation",
+            "close_finding",
+            "make_management_decision"
+        ]
+        },
+        "prompt_controls": {
+        "prompt_mode": "bounded_ai_assistance",
+        "role_boundary": "AI assists the auditor by extracting, structuring, comparing, drafting, summarising, and flagging. AI must not make final audit judgements, approvals, conclusions, escalation decisions, or closure decisions.",
+        "evidence_boundary": "Use only provided artefacts and explicitly identified source material. If evidence is missing, state \"not evidenced\" or \"requires human input\". Do not infer missing facts.",
+        "methodology_boundary": "Apply only supplied internal audit methodology, rating scale, sampling method, report template, or criteria. If methodology is missing, do not score, rate, conclude, approve, or close.",
+        "source_traceability_required": true,
+        "assumption_handling": "Separate evidence-based statements, assumptions, limitations, and auditor judgement points into distinct fields.",
+        "human_decision_flags_required": true,
+        "prohibited_outputs": [
+            "final_audit_conclusion",
+            "final_risk_rating",
+            "final_finding_significance",
+            "final_recommendation_acceptance_decision",
+            "final_evidence_sufficiency_decision",
+            "final_scope_limitation_decision",
+            "final_report_approval",
+            "remediation_closure_decision",
+            "management_decision_or_implementation_ownership"
+        ],
+        "required_output_sections": [
+            "draft_output",
+            "source_references",
+            "assumptions",
+            "limitations",
+            "unsupported_or_uncertain_items",
+            "human_review_required",
+            "methodology_dependencies",
+            "downstream_impact_flags"
+        ],
+        "pre_submission_self_check": [
+            "all_material_factual_claims_cite_a_provided_source",
+            "unsupported_claims_are_removed_or_flagged",
+            "judgement_dependent_items_are_flagged_for_human_review",
+            "missing_inputs_are_marked_not_provided",
+            "methodology_dependent_steps_are_not_completed_unless_methodology_is_supplied",
+            "output_does_not_make_final_decisions_or_approvals"
+        ],
+        "subtask_specific_instruction": "If the risk rating methodology is not supplied, do not assign likelihood, impact, inherent risk, or residual risk ratings. Mark rating fields as \"requires methodology/human judgement\"."
+        },
+        "prompt_template_requirements": {
+        "must_include": [
+            "task_boundary",
+            "input_inventory",
+            "source_citation_requirement",
+            "methodology_dependency_check",
+            "human_review_flags",
+            "unsupported_claim_check",
+            "output_schema_instruction",
+            "decision_boundary_statement"
+        ],
+        "must_not_include": [
+            "instruction_to_finalise_audit_judgement",
+            "instruction_to_approve",
+            "instruction_to_close_issue",
+            "instruction_to_infer_missing_evidence",
+            "instruction_to_ignore_methodology_gaps",
+            "instruction_to_treat_ai_output_as_final"
+        ]
+        },
+        "prompt_failure_modes": [
+        "unsupported_inference",
+        "overconfident_judgement",
+        "missing_source_reference",
+        "methodology_not_supplied",
+        "management_context_missing",
+        "evidence_sufficiency_overstatement",
+        "premature_conclusion",
+        "scope_limitation_misclassification",
+        "risk_rating_without_methodology",
+        "generic_risk_hallucination",
+        "fraud_indicator_overstatement"
+        ],
+        "prompt_qa_checks": [
+        "output_uses_only_supplied_inputs",
+        "all_material_claims_have_source_references",
+        "missing_inputs_are_marked_not_provided",
+        "judgement_items_are_flagged_for_human_review",
+        "methodology_dependent_outputs_are_not_completed_without_methodology",
+        "final_decisions_are_not_made_by_ai",
+        "limitations_are_explicit",
+        "output_matches_required_schema",
+        "no_scoring_without_supplied_risk_methodology",
+        "risk_statements_have_evidence_or_assumption_basis",
+        "ratings_marked_human_decision_required"
+        ]
+    },
+    {
+        "subtask_id": "ACT-003-S3",
+        "subtask_name": "Identify Fraud Risk Indicators Specific to the Engagement",
+        "delegated_to": "AI",
+        "ai_action": "Apply a structured fraud risk framework (e.g. fraud triangle: pressure, opportunity, rationalisation) to the activity profile. Identify specific fraud scenarios relevant to the process under review. Cross-reference with known fraud typologies for the industry/process type. Output a fraud risk inventory with scenario descriptions and relevant indicators to test.",
+        "human_action": "Review fraud risk inventory. Determine which scenarios warrant testing in the work program. Apply professional skepticism to management explanations.",
+        "risk_flags": [
+        "AI fraud scenarios are pattern-based, not contextually observed",
+        "Novel fraud schemes not in training corpus may be missed"
+        ],
+        "output_artifact": "Fraud Risk Inventory",
+        "ai_inputs": [
+        {
+            "source": "ACT-003-S1 output",
+            "description": "Activity Profile Document",
+            "format": "Structured document",
+            "input_id": "ACT-003-S3-IN01"
+        },
+        {
+            "source": "ACT-003-S2 output",
+            "description": "Draft Engagement Risk Register",
+            "format": "Structured table",
+            "input_id": "ACT-003-S3-IN02"
+        },
+        {
+            "source": "Human input",
+            "description": "Industry/sector context for fraud typology matching",
+            "format": "Free text",
+            "input_id": "ACT-003-S3-IN03"
+        }
+        ],
+        "ai_output": {
+        "artifact_name": "Fraud Risk Inventory",
+        "description": "Fraud scenarios mapped via fraud triangle (pressure, opportunity, rationalisation), with scenario descriptions, indicators to test, and evidence flags",
+        "format": "Structured table with scenario descriptions",
+        "pipes_to": [
+            "ACT-007-S1",
+            "ACT-010-S2",
+            "ACT-004-S1"
+        ]
+        },
+        "atomic_tasks": [
+        {
+            "id": "ACT-003-S3-T01",
+            "task": "Read process description and control environment from Activity Profile Document",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S3-IN01",
+                "input_ref": "ACT-003-S3.ai_inputs[0]",
+                "source": "ACT-003-S1 output",
+                "description": "Activity Profile Document",
+                "format": "Structured document",
+                "required_for": "Read process description and control environment from Activity Profile Document",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T02",
+            "task": "Read risk register to identify risks already flagged with fraud indicators",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S3-T01"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Read risk register to identify risks already flagged with fraud indicators",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T03",
+            "task": "Read industry and sector context from human input",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S3-IN03",
+                "input_ref": "ACT-003-S3.ai_inputs[2]",
+                "source": "Human input",
+                "description": "Industry/sector context for fraud typology matching",
+                "format": "Free text",
+                "required_for": "Read industry and sector context from human input",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T04",
+            "task": "Apply fraud triangle — pressure dimension: identify conditions in the process that could create pressure to commit fraud (performance targets, financial stress indicators, compensation structures)",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S3-T01",
+                "ACT-003-S3-T02",
+                "ACT-003-S3-T03"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Apply fraud triangle — pressure dimension: identify conditions in the process that could create pressure to commit fraud (performance targets, financial stress indicators, compensation structures)",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T05",
+            "task": "Apply fraud triangle — opportunity dimension: identify control weaknesses or absence of controls that would enable fraud to occur undetected",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S3-T02",
+                "ACT-003-S3-T03",
+                "ACT-003-S3-T04"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Apply fraud triangle — opportunity dimension: identify control weaknesses or absence of controls that would enable fraud to occur undetected",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T06",
+            "task": "Apply fraud triangle — rationalisation dimension: identify cultural, policy, or oversight factors that could enable rationalisation of fraudulent behaviour",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S3-T03",
+                "ACT-003-S3-T04",
+                "ACT-003-S3-T05"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Apply fraud triangle — rationalisation dimension: identify cultural, policy, or oversight factors that could enable rationalisation of fraudulent behaviour",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T07",
+            "task": "Cross-reference process characteristics against industry fraud typology database for the relevant sector and process type",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_input",
+                "input_id": "ACT-003-S3-IN03",
+                "input_ref": "ACT-003-S3.ai_inputs[2]",
+                "source": "Human input",
+                "description": "Industry/sector context for fraud typology matching",
+                "format": "Free text",
+                "required_for": "Cross-reference process characteristics against industry fraud typology database for the relevant sector and process type",
+                "input_inventory_gap": false,
+                "runtime_action": "allow_execution"
+            },
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "Industry fraud typology database",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "Cross-reference process characteristics against industry fraud typology database for the relevant sector and process type",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            },
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "Fraud typology database",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "Cross-reference process characteristics against industry fraud typology database for the relevant sector and process type",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T08",
+            "task": "Identify specific fraud schemes applicable to the process (e.g. fictitious vendor, expense reimbursement fraud, data manipulation, asset misappropriation, financial statement misrepresentation)",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S3-T05",
+                "ACT-003-S3-T06",
+                "ACT-003-S3-T07"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Identify specific fraud schemes applicable to the process (e.g. fictitious vendor, expense reimbursement fraud, data manipulation, asset misappropriation, financial statement misrepresentation)",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T09",
+            "task": "For each fraud scheme: describe the scenario including how it would be perpetrated within this specific process",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "required source material for atomic task",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "For each fraud scheme: describe the scenario including how it would be perpetrated within this specific process",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T10",
+            "task": "For each fraud scheme: identify the observable indicators that would be present in available data or documents",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S3-T07",
+                "ACT-003-S3-T08",
+                "ACT-003-S3-T09"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "For each fraud scheme: identify the observable indicators that would be present in available data or documents",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T11",
+            "task": "For each fraud scheme: identify the specific tests or analytics that would detect the indicators",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S3-T08",
+                "ACT-003-S3-T09",
+                "ACT-003-S3-T10"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "For each fraud scheme: identify the specific tests or analytics that would detect the indicators",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T12",
+            "task": "Cross-check fraud scenarios against prior audit findings and regulatory findings to identify repeat fraud risk areas",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "prior_atomic_task_output",
+                "prior_atomic_task_ids": [
+                "ACT-003-S3-T09",
+                "ACT-003-S3-T10",
+                "ACT-003-S3-T11"
+                ],
+                "description": "Outputs from prior atomic tasks in the same subtask",
+                "required_for": "Cross-check fraud scenarios against prior audit findings and regulatory findings to identify repeat fraud risk areas",
+                "input_inventory_gap": false,
+                "runtime_action": "execute_after_prior_atomic_tasks_complete"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T13",
+            "task": "Assess each fraud scenario for likelihood based on presence of fraud triangle factors",
+            "inferred": true,
+            "required_input_pointers": [
+            {
+                "dependency_status": "unresolved_required_artifact",
+                "required_input_description": "required source material for atomic task",
+                "required_input_type": "artifact_or_human_upload_or_human_input",
+                "required_for": "Assess each fraud scenario for likelihood based on presence of fraud triangle factors",
+                "input_inventory_gap": true,
+                "runtime_action": "block_until_input_defined_or_task_revised"
+            }
+            ]
+        },
+        {
+            "id": "ACT-003-S3-T14",
+            "task": "Assemble fraud risk inventory: scenario, fraud triangle mapping, indicators to test, suggested test approach, prior occurrence flag",
+            "inferred": false,
+            "required_input_pointers": [
+            {
+                "dependency_status": "resolved_to_existing_artifact_but_missing_from_parent_ai_inputs",
+                "artifact_name": "Fraud Risk Inventory",
+                "producer_subtask_id": "ACT-003-S3",
+                "artifact_ref": "ACT-003-S3.ai_output",
+                "required_for": "Assemble fraud risk inventory: scenario, fraud triangle mapping, indicators to test, suggested test approach, prior occurrence flag",
+                "input_inventory_gap": true,
+                "runtime_action": "allow_execution_with_parent_input_inventory_gap"
+            }
+            ]
+        }
+        ],
+        "workflow_control": {
+        "initial_state": "input_required",
+        "ai_output_state": "ai_draft",
+        "review_state": "human_review_required",
+        "target_state": "approved",
+        "allowed_state_transitions_ref": "product_control_layer.default_subtask_workflow_control.allowed_state_transitions"
+        },
+        "human_review": {
+        "review_type": [
+            "factual_accuracy_review",
+            "quality_and_completeness_review"
+        ],
+        "approval_required": true,
+        "approval_role": "engagement_lead"
+        },
+        "ai_output_acceptance_criteria": [
+        "all_required_schema_fields_are_populated_or_marked_not_available",
+        "source_references_are_attached_to_material_factual_claims",
+        "assumptions_are_separated_from_evidence",
+        "judgement_dependent_fields_are_flagged_for_human_review",
+        "limitations_are_disclosed",
+        "upstream_artifact_ids_are_recorded",
+        "output_uses_configured_methodology_where_required",
+        "output_artifact_matches_declared_schema",
+        "material_claims_have_traceable_source_references",
+        "unsupported_claims_are_removed_or_flagged",
+        "assumptions_are_explicitly_labelled",
+        "data_classification_is_recorded",
+        "ai_interaction_log_entry_is_created",
+        "judgement_dependent_outputs_are_marked_human_decision_required",
+        "review_type_matches_ai_output_risk_tier",
+        "methodology_configuration_dependencies_are_satisfied",
+        "limitations_are_carried_forward_to_downstream_artifacts",
+        "prompt_controls_applied",
+        "delegation_control_respected",
+        "subtask_specific_instruction_satisfied",
+        "prompt_qa_checks_passed",
+        "ai_output_not_used_as_final_decision"
+        ],
+        "delegation_control": {
+        "handoff_type": "bounded_ai_assistance",
+        "llm_failure_likelihood": "high",
+        "human_decision_required": true,
+        "ai_must_not_finalise": true,
+        "allowed_ai_actions": [
+            "extract",
+            "structure",
+            "compare",
+            "draft",
+            "flag",
+            "summarise",
+            "prepare_decision_support"
+        ],
+        "prohibited_ai_actions": [
+            "approve",
+            "sign_off",
+            "finalise_rating",
+            "finalise_conclusion",
+            "accept_management_response",
+            "determine_scope_limitation",
+            "close_finding",
+            "make_management_decision"
+        ]
+        },
+        "prompt_controls": {
+        "prompt_mode": "bounded_ai_assistance",
+        "role_boundary": "AI assists the auditor by extracting, structuring, comparing, drafting, summarising, and flagging. AI must not make final audit judgements, approvals, conclusions, escalation decisions, or closure decisions.",
+        "evidence_boundary": "Use only provided artefacts and explicitly identified source material. If evidence is missing, state \"not evidenced\" or \"requires human input\". Do not infer missing facts.",
+        "methodology_boundary": "Apply only supplied internal audit methodology, rating scale, sampling method, report template, or criteria. If methodology is missing, do not score, rate, conclude, approve, or close.",
+        "source_traceability_required": true,
+        "assumption_handling": "Separate evidence-based statements, assumptions, limitations, and auditor judgement points into distinct fields.",
+        "human_decision_flags_required": true,
+        "prohibited_outputs": [
+            "final_audit_conclusion",
+            "final_risk_rating",
+            "final_finding_significance",
+            "final_recommendation_acceptance_decision",
+            "final_evidence_sufficiency_decision",
+            "final_scope_limitation_decision",
+            "final_report_approval",
+            "remediation_closure_decision",
+            "management_decision_or_implementation_ownership"
+        ],
+        "required_output_sections": [
+            "draft_output",
+            "source_references",
+            "assumptions",
+            "limitations",
+            "unsupported_or_uncertain_items",
+            "human_review_required",
+            "methodology_dependencies",
+            "downstream_impact_flags"
+        ],
+        "pre_submission_self_check": [
+            "all_material_factual_claims_cite_a_provided_source",
+            "unsupported_claims_are_removed_or_flagged",
+            "judgement_dependent_items_are_flagged_for_human_review",
+            "missing_inputs_are_marked_not_provided",
+            "methodology_dependent_steps_are_not_completed_unless_methodology_is_supplied",
+            "output_does_not_make_final_decisions_or_approvals"
+        ],
+        "subtask_specific_instruction": "Frame outputs as fraud risk scenarios and indicators for auditor consideration. Do not imply fraud has occurred."
+        },
+        "prompt_template_requirements": {
+        "must_include": [
+            "task_boundary",
+            "input_inventory",
+            "source_citation_requirement",
+            "methodology_dependency_check",
+            "human_review_flags",
+            "unsupported_claim_check",
+            "output_schema_instruction",
+            "decision_boundary_statement"
+        ],
+        "must_not_include": [
+            "instruction_to_finalise_audit_judgement",
+            "instruction_to_approve",
+            "instruction_to_close_issue",
+            "instruction_to_infer_missing_evidence",
+            "instruction_to_ignore_methodology_gaps",
+            "instruction_to_treat_ai_output_as_final"
+        ]
+        },
+        "prompt_failure_modes": [
+        "unsupported_inference",
+        "overconfident_judgement",
+        "missing_source_reference",
+        "methodology_not_supplied",
+        "management_context_missing",
+        "evidence_sufficiency_overstatement",
+        "premature_conclusion",
+        "scope_limitation_misclassification",
+        "fraud_allegation_language",
+        "scenario_treated_as_confirmed_fraud",
+        "novel_fraud_scheme_blind_spot"
+        ],
+        "prompt_qa_checks": [
+        "output_uses_only_supplied_inputs",
+        "all_material_claims_have_source_references",
+        "missing_inputs_are_marked_not_provided",
+        "judgement_items_are_flagged_for_human_review",
+        "methodology_dependent_outputs_are_not_completed_without_methodology",
+        "final_decisions_are_not_made_by_ai",
+        "limitations_are_explicit",
+        "output_matches_required_schema",
+        "fraud_outputs_framed_as_scenarios",
+        "no_allegation_language",
+        "professional_scepticism_flag_present"
+        ]
+    }
+    ]
+}
