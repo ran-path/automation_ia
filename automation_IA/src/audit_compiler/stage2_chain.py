@@ -236,7 +236,6 @@ def compile_chain(activity: Activity) -> CompiledChain:
     )
 
 
-
 # ---------------------------------------------------------------------------
 # Atomic-task level compilation
 # ---------------------------------------------------------------------------
@@ -256,6 +255,49 @@ def _is_blocked(atomic_task: AtomicTask) -> bool:
     return any(
         ptr.runtime_action in BLOCKED_RUNTIME_ACTIONS
         for ptr in atomic_task.required_input_pointers
+    )
+
+
+def _finalise_atomic_step(
+    step_num: int,
+    parent_subtask_id: str,
+    atomic_task_ids: list[str],
+    cognitive_mode: str,
+    parent_subtask_obj: dict[str, Subtask],
+    blocked_parent_ids: set[str],
+) -> AtomicCompiledStep:
+    """Build one AtomicCompiledStep, including a correctly-wired has_blocked_tasks flag.
+
+    has_blocked_tasks is True whenever the step's parent subtask has ANY atomic
+    task that got excluded from the chain due to blocking -- not only when a
+    task in *this specific step* is blocked. This is a deliberate, broader
+    interpretation: it surfaces "this subtask has unresolved gaps" to every
+    step under that subtask, on the theory that a human reviewer benefits from
+    knowing a sibling task was dropped even if their current step doesn't
+    directly depend on it. If you want narrower, dependency-level flagging
+    instead (only steps that actually consume a blocked task's output), that
+    requires tracing prior_atomic_task_ids against blocked task ids -- happy
+    to build that version if the broader flag turns out too noisy in practice.
+    """
+    sub = parent_subtask_obj[parent_subtask_id]
+    dummy = AISubtask(
+        subtask_id=sub.subtask_id,
+        name=sub.subtask_name,
+        ai_action=sub.ai_action or "",
+        human_action=sub.human_action or "",
+        risk_flags=list(sub.risk_flags),
+        output_artifact=sub.output_artifact or "",
+        raw_inputs=[],
+        pipes_to=[],
+        order_index=0,
+    )
+    return AtomicCompiledStep(
+        prompt_step=step_num,
+        parent_subtask_id=parent_subtask_id,
+        atomic_task_ids=atomic_task_ids,
+        cognitive_mode=cognitive_mode,
+        has_blocked_tasks=parent_subtask_id in blocked_parent_ids,
+        human_checkpoint_after=requires_human_checkpoint(dummy),
     )
 
 
@@ -315,6 +357,10 @@ def compile_atomic_chain(activity: Activity) -> AtomicCompiledChain:
 
     executable_ids = {at.id for at in executable}
 
+    # Every subtask that has at least one blocked atomic task -- used to flag
+    # has_blocked_tasks on the resulting AtomicCompiledStep objects below.
+    blocked_parent_ids: set[str] = {entry["parent_subtask_id"] for entry in blocked_tasks}
+
     # Build hard-edge DAG from prior_atomic_task_ids.
     adj: dict[str, list[str]] = defaultdict(list)
     indegree: dict[str, int] = {at.id: 0 for at in executable}
@@ -366,25 +412,9 @@ def compile_atomic_chain(activity: Activity) -> AtomicCompiledChain:
         if current_group:
             # Split on parent subtask boundary or cognitive mode change.
             if pid != current_parent or mode != current_mode:
-                sub = parent_subtask_obj[current_parent]
-                steps.append(AtomicCompiledStep(
-                    prompt_step=step_num,
-                    parent_subtask_id=current_parent,
-                    atomic_task_ids=current_group,
-                    cognitive_mode=current_mode or "ANALYSE",
-                    human_checkpoint_after=requires_human_checkpoint(
-                        AISubtask(
-                            subtask_id=sub.subtask_id,
-                            name=sub.subtask_name,
-                            ai_action=sub.ai_action or "",
-                            human_action=sub.human_action or "",
-                            risk_flags=list(sub.risk_flags),
-                            output_artifact=sub.output_artifact or "",
-                            raw_inputs=[],
-                            pipes_to=[],
-                            order_index=0,
-                        )
-                    ),
+                steps.append(_finalise_atomic_step(
+                    step_num, current_parent, current_group, current_mode or "ANALYSE",
+                    parent_subtask_obj, blocked_parent_ids,
                 ))
                 step_num += 1
                 current_group = []
@@ -394,25 +424,9 @@ def compile_atomic_chain(activity: Activity) -> AtomicCompiledChain:
         current_mode = mode
 
     if current_group and current_parent is not None:
-        sub = parent_subtask_obj[current_parent]
-        steps.append(AtomicCompiledStep(
-            prompt_step=step_num,
-            parent_subtask_id=current_parent,
-            atomic_task_ids=current_group,
-            cognitive_mode=current_mode or "ANALYSE",
-            human_checkpoint_after=requires_human_checkpoint(
-                AISubtask(
-                    subtask_id=sub.subtask_id,
-                    name=sub.subtask_name,
-                    ai_action=sub.ai_action or "",
-                    human_action=sub.human_action or "",
-                    risk_flags=list(sub.risk_flags),
-                    output_artifact=sub.output_artifact or "",
-                    raw_inputs=[],
-                    pipes_to=[],
-                    order_index=0,
-                )
-            ),
+        steps.append(_finalise_atomic_step(
+            step_num, current_parent, current_group, current_mode or "ANALYSE",
+            parent_subtask_obj, blocked_parent_ids,
         ))
 
     return AtomicCompiledChain(
@@ -426,4 +440,3 @@ def compile_atomic_chain(activity: Activity) -> AtomicCompiledChain:
 
 def subtask_by_id(activity: Activity) -> dict[str, Subtask]:
     return {subtask.subtask_id: subtask for subtask in activity.subtasks}
-

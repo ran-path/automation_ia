@@ -8,7 +8,7 @@ from audit_compiler.gate_b_conformance import validate_prompts
 from audit_compiler.gate_c_output import validate_executor_output
 from audit_compiler.models import Activity
 from audit_compiler.stage1_author import ActivityAuthor
-from audit_compiler.stage2_chain import compile_chain
+from audit_compiler.stage2_chain import compile_chain, compile_atomic_chain
 from audit_compiler.stage3_writer import PromptWriter
 
 
@@ -20,7 +20,11 @@ def _raise_on_gate_failure(stage: str, errors: list[str]) -> None:
     raise PipelineHalt(f"{stage} failed: " + "; ".join(errors))
 
 
-def compile_and_run(raw_activity_text: str, context: str | None = None) -> dict[str, Any]:
+def compile_and_run(
+    raw_activity_text: str,
+    context: str | None = None,
+    atomic: bool = False,
+) -> dict[str, Any]:
     author = ActivityAuthor()
     raw_activity = author.author(raw_activity_text, context=context)
 
@@ -29,7 +33,7 @@ def compile_and_run(raw_activity_text: str, context: str | None = None) -> dict[
         _raise_on_gate_failure(gate_a.stage, gate_a.errors)
     activity = Activity.model_validate(raw_activity)
 
-    chain = compile_chain(activity)
+    chain = compile_atomic_chain(activity) if atomic else compile_chain(activity)
 
     prompts = PromptWriter().write(activity, chain)
     gate_b = validate_prompts(activity, chain, prompts)
@@ -43,9 +47,12 @@ def compile_and_run(raw_activity_text: str, context: str | None = None) -> dict[
         gate_c, parsed = validate_executor_output(prompt.output_schema_name, response)
         if not gate_c.passed:
             _raise_on_gate_failure(gate_c.stage, gate_c.errors)
-        for subtask_id in step.merged_subtasks:
-            executor.write_memory(subtask_id, parsed)
-            outputs[subtask_id] = parsed
+
+        # Atomic steps key memory/outputs by atomic_task_id; subtask steps key by subtask_id.
+        step_ids = step.atomic_task_ids if atomic else step.merged_subtasks
+        for entity_id in step_ids:
+            executor.write_memory(entity_id, parsed)
+            outputs[entity_id] = parsed
 
     return {
         "activity": activity,
@@ -55,4 +62,3 @@ def compile_and_run(raw_activity_text: str, context: str | None = None) -> dict[
         "gate_b": gate_b,
         "outputs": outputs,
     }
-

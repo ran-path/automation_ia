@@ -110,6 +110,11 @@ class CompiledChain(BaseModel):
     compiled_chain: list[CompiledStep]
 
 
+# Either compilation granularity. Used by stage3_writer/pipeline so downstream
+# code can accept "a compiled chain" without caring which level it came from.
+AnyCompiledChain = CompiledChain | AtomicCompiledChain
+
+
 class WrittenPrompt(BaseModel):
     prompt_step: int
     injected_context_keys: list[str]
@@ -142,4 +147,3 @@ def get_registered_schema(name: str) -> type[BaseModel]:
         return SCHEMA_REGISTRY[name]
     except KeyError as exc:
         raise KeyError(f"Unknown output schema '{name}'. Registered schemas: {sorted(SCHEMA_REGISTRY)}") from exc
-
